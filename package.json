@@ -1,0 +1,25 @@
+{
+  "name": "todo-notes-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for the 待办管理与便签 desktop app — query and edit todos, projects, schedules via AI",
+  "main": "server.js",
+  "bin": {
+    "todo-notes-mcp": "server.js"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "install-mcp": "node install.js --yes",
+    "verify": "node install.js --verify"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "todo",
+    "electron"
+  ],
+  "license": "MIT",
+  "private": true
+}
