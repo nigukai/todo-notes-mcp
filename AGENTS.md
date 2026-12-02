@@ -62,8 +62,9 @@ curl -s -H "X-Api-Token: $TOKEN" http://127.0.0.1:7788/api/health
 ### 3.1 优先用安装器（会做备份，并自带自检）
 
 ```bash
-node install.js            # 预览：只打印，不改文件
-node install.js --yes      # 写入检测到的客户端
+node install.js                  # 预览：只打印，不改文件
+node install.js --yes            # 写入检测到的客户端（Hermes 的交互确认会自动回答 Y）
+node install.js --client hermes --yes   # 只注册 Hermes
 ```
 
 安装器自动处理：Hermes（若 `hermes` 在 PATH）、Claude Desktop、Cursor。
@@ -91,9 +92,19 @@ node install.js --yes      # 写入检测到的客户端
 | Claude Desktop (mac) | `~/Library/Application Support/Claude/claude_desktop_config.json` | |
 | Cursor | `~/.cursor/mcp.json` | |
 | VS Code | `.vscode/mcp.json` | 键名是 `servers`，条目要加 `"type": "stdio"` |
-| Hermes | — | `hermes mcp add todo-notes --command node --args "<ABS>/server.js"` |
+| Hermes | — | `printf 'Y\n' \| hermes mcp add todo-notes --command node --args "<ABS>/server.js"`（命令会交互询问 `Enable all 14 tools?`，**必须回答 Y**，否则会被当成取消） |
 
 **改任何已有配置文件之前：先备份**（复制成 `*.bak-<时间戳>`），并保留其它已有条目，只**新增** `todo-notes`。
+
+**Hermes 特别注意**：`hermes mcp add` 会先连一次服务并打印工具列表，然后交互询问
+`Enable all 14 tools? [Y/n/select]`。非交互环境下**不加 `Y` 会被当成取消**（退出码仍是 0，
+所以不能只看退出码判断成功）。判定成功要看输出里有没有：
+
+```
+✓ Saved 'todo-notes' to ~/AppData/Local/hermes/config.yaml (14/14 tools enabled)
+```
+
+注册后需要 `/reload-mcp` 或在 AI 客户端里**开新会话**才会加载这些工具。
 
 ## 4. 自检（必须做）
 

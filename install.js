@@ -123,10 +123,14 @@ function registerHermes (dryRun) {
   console.log('\n  Hermes')
   info('命令: hermes ' + args.join(' '))
   if (dryRun) return true
-  const r = spawnSync('hermes', args, { encoding: 'utf8', shell: process.platform === 'win32' })
-  if (r.status === 0) { ok('已注册到 Hermes'); return true }
-  warn('注册失败，请手工执行上面的命令')
-  if (r.stderr) info(r.stderr.split('\n').slice(-3).join('\n   '))
+  // hermes mcp add 是交互式的（会问 "Enable all 14 tools?"），这里自动回答 Y
+  const line = `hermes mcp add ${NAME} --command node --args "${SERVER}"`
+  const r = spawnSync(line, { input: 'Y\n', encoding: 'utf8', shell: true, timeout: 120000 })
+  const out = ((r.stdout || '') + (r.stderr || ''))
+  if (r.status === 0 && /Saved .*todo-notes/.test(out)) { ok('已注册到 Hermes（14 个工具）'); return true }
+  if (r.status === 0 && /Connected! Found/.test(out)) { ok('已注册到 Hermes'); return true }
+  warn('注册失败，请手工执行上面的命令（出现提示时回答 Y）')
+  if (out) info(out.split('\n').slice(-4).join('\n   '))
   return false
 }
 
