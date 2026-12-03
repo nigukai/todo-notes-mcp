@@ -92,7 +92,7 @@
   },
   "buckets": ["2026-12-01", "2026-12-02", "…"],
   "series": { "projects": [], "todosNew": [], "todosDone": [] },
-  "byCustomer": [{ "label": "晶科", "value": 1 }]
+  "byCustomer": [{ "label": "示例客户A", "value": 1 }]
 }
 ```
 
